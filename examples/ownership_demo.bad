@@ -1,0 +1,46 @@
+// Ownership and Borrowing Demo
+// Watch the runtime borrow checker in action!
+
+fn_evitable greet(name: str) -> str {
+  "Hello, " + name + "!"
+}
+
+fn_evitable greet_borrowed(&name: str) -> str {
+  "Hello, " + name + "!"
+}
+
+fn_messy main() {
+  // Example 1: Move semantics
+  let owned = "World";
+  let greeting = greet(owned);
+  io::print(greeting);
+  // owned is now MOVED! Uncommenting the next line would cause UseAfterMoveError
+  // io::print(owned);
+
+  // Example 2: Borrowing
+  let borrowed = "Bad Language";
+  let greeting2 = greet_borrowed(&borrowed);
+  io::print(greeting2);
+  // borrowed is still valid because we only borrowed it!
+  io::print(borrowed);
+
+  // Example 3: Mutable variables (regret)
+  regret counter = 0;
+  counter = counter + 1;
+  io::print(counter.to_str());
+
+  // Example 4: The Disappointment monad
+  let result = Disappointment::Fine(42);
+  match result {
+    Disappointment::Fine(value) => io::print("Got value: " + value.to_str()),
+    Disappointment::Awful(error) => io::print("Error: " + error),
+  };
+
+  // Example 5: Maybe monad
+  let maybe_value = Maybe::Something(100);
+  match maybe_value {
+    Maybe::Something(x) => io::print("Found: " + x.to_str()),
+    Maybe::Void => io::print("Nothing here"),
+  };
+}
+

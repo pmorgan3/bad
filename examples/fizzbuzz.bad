@@ -1,0 +1,21 @@
+// FizzBuzz in Bad
+// The classic interview question, now with runtime borrow checking!
+
+fn_evitable fizzbuzz(n: int) -> str {
+  match (n % 3, n % 5) {
+    (0, 0) => "FizzBuzz",
+    (0, _) => "Fizz",
+    (_, 0) => "Buzz",
+    _      => n.to_str(),
+  }
+}
+
+fn_messy main() {
+  let range = 1..16;
+
+  range.map(|n| {
+    let result = fizzbuzz(n);
+    io::print(result);
+  });
+}
+

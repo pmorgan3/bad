@@ -1,0 +1,20 @@
+// This file demonstrates a borrow checker error
+// Run it to see the runtime error in action!
+
+fn_evitable consume(value: str) -> str {
+  value
+}
+
+fn_messy main() {
+  let data = "precious data";
+  
+  // First use - this MOVES the value
+  consume(data);
+  
+  // Second use - THIS WILL FAIL!
+  // Uncommenting this line triggers UseAfterMoveError at runtime
+  // consume(data);
+  
+  io::print("If you see this, you didn't uncomment the bad line!");
+}
+

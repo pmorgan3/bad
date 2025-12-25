@@ -1,0 +1,39 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/bad'
+
+if ARGV.empty?
+  puts "Usage: bad <file.bad>"
+  puts "       bad --repl"
+  exit 1
+end
+
+if ARGV[0] == '--repl'
+  Bad::REPL.new.run
+else
+  file_path = ARGV[0]
+  
+  unless File.exist?(file_path)
+    puts "Bad::FileNotFoundError: '#{file_path}' does not exist."
+    puts "  (Much like your will to continue after debugging this language)"
+    exit 1
+  end
+
+  unless file_path.end_with?('.bad')
+    puts "Bad::ExtensionError: Expected '.bad' extension."
+    puts "  (The extension is honest about what you're getting into)"
+    exit 1
+  end
+
+  source = File.read(file_path)
+  interpreter = Bad::Interpreter.new
+  
+  begin
+    interpreter.run(source, file_path)
+  rescue Bad::Error => e
+    puts e.format
+    exit 1
+  end
+end
+
